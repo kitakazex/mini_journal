@@ -1,0 +1,11 @@
+# Pythonが作る一時フォルダ
+__pycache__/
+
+# VSCodeの設定ファイル
+.vscode/
+
+# ログファイル
+*.log
+
+# 環境変数ファイル
+venv

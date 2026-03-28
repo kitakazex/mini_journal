@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Mini Journal</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Mini Journal</h1>
+        <p>FastAPIで作る、最小の動的Webアプリです。</p>
+
+        <section class="form-section">
+            <h2>新しい投稿</h2>
+            <form action="/posts" method="post">
+                <label for="title">タイトル</label>
+                <input type="text" id="title" name="title" required>
+
+                <label for="content">本文</label>
+                <textarea id="content" name="content" rows="5" required></textarea>
+
+                <button type="submit">投稿する</button>
+            </form>
+        </section>
+
+        <section class="posts-section">
+            <h2>投稿一覧</h2>
+
+            {% if posts %}
+                {% for post in posts %}
+                    <article class="post-card">
+                        <h3>{{ post.title }}</h3>
+                        <p>{{ post.content }}</p>
+                    </article>
+                {% endfor %}
+            {% else %}
+                <p>まだ投稿はありません。</p>
+            {% endif %}
+        </section>
+    </div>
+</body>
+</html>
